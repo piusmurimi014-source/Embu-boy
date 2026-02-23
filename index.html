@@ -601,18 +601,104 @@
       color: var(--text-dim);
       line-height: 1.5;
     }
-    .empty-section {
-      min-height: 100px;
-      background: transparent;
-      border: 1px dashed var(--neon-orange);
-      border-radius: 24px;
+    
+    /* Fan Comments Section Styles */
+    .comments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .comment-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .comment-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--neon-green), var(--neon-orange));
+      border-radius: 4px 0 0 4px;
+    }
+    
+    .comment-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--neon-orange);
+      box-shadow: var(--glow-orange);
+    }
+    
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .comment-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-orange));
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #000;
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    }
+    
+    .comment-author {
+      font-weight: 700;
+      color: var(--neon-green);
+      font-size: 1.1rem;
+    }
+    
+    .comment-content {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-light);
+      padding-left: 0.5rem;
+      border-left: 2px solid var(--neon-orange);
+    }
+    
+    .comment-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       color: var(--text-dim);
-      font-style: italic;
-      padding: 2rem;
-      margin-top: 1rem;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    
+    .comment-date {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    .comment-reply {
+      color: var(--neon-orange);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .comment-reply:hover {
+      color: var(--neon-green);
+      text-shadow: var(--glow-green);
     }
   </style>
 </head>
@@ -646,47 +732,155 @@
     
     <section id="fan-comments" class="section">
       <h2 class="section-title neon-text-orange">Comments from his top fans</h2>
-            
-      </div>            <!-- REPLACE THIS WITH YOUR IMAGE: William's avatar -->
-            <img class="comment-avatar" src="images/fan3.png" alt="William">
-
-        </div>
-     
-            <!-- REPLACE THIS WITH YOUR IMAGE: Mary's avatar -->
-            <img class="comment-avatar" src="images/fan2.png" alt="Mary">
-        </div>
-    
-            <!-- REPLACE THIS WITH YOUR IMAGE: John's avatar -->
-            <img class="comment-avatar" src="images/fan4.png" alt="John">
-           
-        </div>
-      
-            <!-- REPLACE THIS WITH YOUR IMAGE: Ann's avatar -->
-            <img class="comment-avatar" src="images/fan5.png" alt="Ann">
-        </div>
-     
-            <!-- REPLACE THIS WITH YOUR IMAGE: Peter's avatar -->
-            <img class="comment-avatar" src="images/fan1.png" alt="Peter">
-        </div>
-      
-            <!-- REPLACE THIS WITH YOUR IMAGE: Lucy's avatar -->
-            <img class="comment-avatar" src="images/fan6.png" alt="Lucy">
-        </div>
-       
-            <!-- REPLACE THIS WITH YOUR IMAGE: Kevin's avatar -->
-            <img class="comment-avatar" src="images/fan7.png" alt="Kevin">
-        </div>
-      
-            <!-- REPLACE THIS WITH YOUR IMAGE: Faith's avatar -->
-            <img class="comment-avatar" src="images/fan10.png" alt="Faith">
-    
-        </div>
-            <!-- REPLACE THIS WITH YOUR IMAGE: Daniel's avatar -->
-            <img class="comment-avatar" src="images/fan8.png" alt="Daniel">
+      <div class="comments-grid">
+        <!-- Fan Comment 1 - John Obi -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">JO</div>
+            <span class="comment-author">JOHN OBI</span>
           </div>
-            <!-- REPLACE THIS WITH YOUR IMAGE: Esther's avatar -->
-            <img class="comment-avatar" src="images/fan2.png" alt="Esther">
-
+          <div class="comment-content">
+            this guy is talented😍😍
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-02</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 2 - Poshposh -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">PP</div>
+            <span class="comment-author">Poshposh</span>
+          </div>
+          <div class="comment-content">
+            siku moja naeza taka nkuone live😍😍😍
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-11</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 3 - Lynn❤️ -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">L❤️</div>
+            <span class="comment-author">Lynn❤️</span>
+          </div>
+          <div class="comment-content">
+            wuee nioe sasa💕💕💕
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-07</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 4 - Marto Gacungi Comedy014 -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">MG</div>
+            <span class="comment-author">Marto Gacungi Comedy014</span>
+          </div>
+          <div class="comment-content">
+            😄😄😄this is hella creative🤣🤣🤣
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-04</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 5 - Profesa -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">P</div>
+            <span class="comment-author">Profesa</span>
+          </div>
+          <div class="comment-content">
+            pure creativity
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 01-31</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 6 - WillieM -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">WM</div>
+            <span class="comment-author">WillieM</span>
+          </div>
+          <div class="comment-content">
+            Embu got talent 😍😍😍😍
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-01</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 7 - dennoh254 -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">D</div>
+            <span class="comment-author">dennoh254</span>
+          </div>
+          <div class="comment-content">
+            congratulations bro,,you are really creative
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-02</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 8 - Shamso -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">S</div>
+            <span class="comment-author">Shamso</span>
+          </div>
+          <div class="comment-content">
+            riu we niwe contenti creator
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-01</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 9 - Poshposh (duplicate) -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">PP</div>
+            <span class="comment-author">Poshposh</span>
+          </div>
+          <div class="comment-content">
+            siku moja naeza taka nkuone live😍😍😍
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-11</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
+        </div>
+        
+        <!-- Fan Comment 10 - user7307857152917 -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="comment-avatar">U7</div>
+            <span class="comment-author">user7307857152917</span>
+          </div>
+          <div class="comment-content">
+            Good content
+          </div>
+          <div class="comment-footer">
+            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-05</span>
+            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
+          </div>
         </div>
       </div>
     </section>
