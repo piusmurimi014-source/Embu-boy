@@ -4,18 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>014Boy | Embu's Smartest & Funniest Digital Comedian</title>
-  <meta name="description" content="014Boy – Embu comedian & tech creative. Smart comedy, ICT systems, digital media. Book for events, MC gigs, brand promotions.">
-  <meta name="keywords" content="014Boy, Embu comedian, Kenyan comedy, digital creator, ICT specialist, content creator">
+  <meta name="description" content="014Boy – Embu comedian & tech creative. Smart comedy, ICT systems, digital media.">
+  <meta name="keywords" content="014Boy, Embu comedian, Kenyan comedy, digital creator, ICT specialist">
   <meta name="author" content="014Boy">
   <meta property="og:title" content="014Boy – Embu's Smartest Digital Comedian">
-  <meta property="og:description" content="Comedy from 014 powered by tech creativity. Chat with AI, book now.">
+  <meta property="og:description" content="Comedy from 014 powered by tech creativity. Chat with AI.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://via.placeholder.com/1200x630/0a0a0a/39FF14?text=014Boy">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <style>
     * {
       margin: 0;
@@ -601,54 +600,46 @@
       color: var(--text-dim);
       line-height: 1.5;
     }
-    
-    /* Fan Comments Section Styles */
     .comments-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 1.5rem;
       margin-top: 2rem;
     }
-    
-    .comment-card {
+    .fan-comment-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--glass-border);
-      border-radius: 20px;
+      border-radius: 24px;
       padding: 1.5rem;
       transition: var(--transition);
       position: relative;
       overflow: hidden;
     }
-    
-    .comment-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(180deg, var(--neon-green), var(--neon-orange));
-      border-radius: 4px 0 0 4px;
-    }
-    
-    .comment-card:hover {
+    .fan-comment-card:hover {
+      border-color: var(--neon-green);
+      box-shadow: var(--glow-green);
       transform: translateY(-5px);
-      border-color: var(--neon-orange);
-      box-shadow: var(--glow-orange);
     }
-    
+    .fan-comment-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      font-size: 6rem;
+      color: var(--neon-orange);
+      opacity: 0.2;
+      font-family: serif;
+    }
     .comment-header {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.8rem;
       margin-bottom: 1rem;
     }
-    
     .comment-avatar {
-      width: 48px;
-      height: 48px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--neon-green), var(--neon-orange));
       display: flex;
@@ -657,48 +648,39 @@
       font-weight: 700;
       font-size: 1.2rem;
       color: #000;
-      box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
     }
-    
     .comment-author {
       font-weight: 700;
       color: var(--neon-green);
-      font-size: 1.1rem;
     }
-    
-    .comment-content {
-      margin-bottom: 1rem;
+    .comment-text {
       font-size: 1rem;
-      line-height: 1.6;
+      line-height: 1.5;
+      margin-bottom: 1rem;
       color: var(--text-light);
-      padding-left: 0.5rem;
-      border-left: 2px solid var(--neon-orange);
+      font-style: italic;
     }
-    
-    .comment-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text-dim);
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-    
     .comment-date {
+      font-size: 0.8rem;
+      color: var(--text-dim);
       display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comment-date i {
+      color: var(--neon-orange);
+    }
+    .comment-reply {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--neon-orange);
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 0.3rem;
     }
-    
-    .comment-reply {
-      color: var(--neon-orange);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    
     .comment-reply:hover {
-      color: var(--neon-green);
-      text-shadow: var(--glow-green);
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -720,7 +702,7 @@
   <div class="chat-widget" id="chatWidget">
     <div class="chat-header"><span><i class="fas fa-robot neon-text-green"></i> 014Boy AI</span><i class="fas fa-times" id="closeChat"></i></div>
     <div class="chat-messages" id="chatMessages">
-      <div class="message bot">Hey🙋🏿‍♂️! I'm 014Boy's AI assistant. Feel free to ask me anything about his comedy, content, or just chat with me! 😎🔥</div>
+      <div class="message bot">Hey 👋 Welcome to my official website! I'm 014boy AI assistant. How can I help you today?</div>
     </div>
     <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Type message..."><button class="chat-send" id="sendChat"><i class="fas fa-paper-plane"></i></button></div>
   </div>
@@ -733,154 +715,114 @@
     <section id="fan-comments" class="section">
       <h2 class="section-title neon-text-orange">Comments from his top fans</h2>
       <div class="comments-grid">
-        <!-- Fan Comment 1 - John Obi -->
-        <div class="comment-card">
+        <!-- Fan Comment 1 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">JO</div>
-            <span class="comment-author">JOHN OBI</span>
+            <div class="comment-author">JOHN OBI</div>
           </div>
-          <div class="comment-content">
-            this guy is talented😍😍
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-02</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">this guy is talented😍😍</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-02 <span style="margin-left:auto;"><i class="far fa-heart"></i> 24</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 2 - Poshposh -->
-        <div class="comment-card">
+        <!-- Fan Comment 2 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">PP</div>
-            <span class="comment-author">Poshposh</span>
+            <div class="comment-author">Poshposh</div>
           </div>
-          <div class="comment-content">
-            siku moja naeza taka nkuone live😍😍😍
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-11</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">siku moja naeza taka nkuone live😍😍😍</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-11 <span style="margin-left:auto;"><i class="far fa-heart"></i> 18</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 3 - Lynn❤️ -->
-        <div class="comment-card">
+        <!-- Fan Comment 3 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">L❤️</div>
-            <span class="comment-author">Lynn❤️</span>
+            <div class="comment-author">Lynn❤️</div>
           </div>
-          <div class="comment-content">
-            wuee nioe sasa💕💕💕
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-07</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">wuee nioe sasa💕💕💕</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-07 <span style="margin-left:auto;"><i class="far fa-heart"></i> 32</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 4 - Marto Gacungi Comedy014 -->
-        <div class="comment-card">
+        <!-- Fan Comment 4 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">MG</div>
-            <span class="comment-author">Marto Gacungi Comedy014</span>
+            <div class="comment-author">Marto Gacungi Comedy014</div>
           </div>
-          <div class="comment-content">
-            😄😄😄this is hella creative🤣🤣🤣
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-04</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">😄😄😄this is hella creative🤣🤣🤣</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-04 <span style="margin-left:auto;"><i class="far fa-heart"></i> 45</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 5 - Profesa -->
-        <div class="comment-card">
+        <!-- Fan Comment 5 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
-            <div class="comment-avatar">P</div>
-            <span class="comment-author">Profesa</span>
+            <div class="comment-avatar">PR</div>
+            <div class="comment-author">Profesa</div>
           </div>
-          <div class="comment-content">
-            pure creativity
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 01-31</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">pure creativity</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 01-31 <span style="margin-left:auto;"><i class="far fa-heart"></i> 56</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 6 - WillieM -->
-        <div class="comment-card">
+        <!-- Fan Comment 6 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">WM</div>
-            <span class="comment-author">WillieM</span>
+            <div class="comment-author">WillieM</div>
           </div>
-          <div class="comment-content">
-            Embu got talent 😍😍😍😍
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-01</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">Embu got talent 😍😍😍😍</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-01 <span style="margin-left:auto;"><i class="far fa-heart"></i> 67</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 7 - dennoh254 -->
-        <div class="comment-card">
+        <!-- Fan Comment 7 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
-            <div class="comment-avatar">D</div>
-            <span class="comment-author">dennoh254</span>
+            <div class="comment-avatar">DH</div>
+            <div class="comment-author">dennoh254</div>
           </div>
-          <div class="comment-content">
-            congratulations bro,,you are really creative
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-02</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">congratulations bro,,you are really creative</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-02 <span style="margin-left:auto;"><i class="far fa-heart"></i> 89</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 8 - Shamso -->
-        <div class="comment-card">
+        <!-- Fan Comment 8 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
-            <div class="comment-avatar">S</div>
-            <span class="comment-author">Shamso</span>
+            <div class="comment-avatar">SH</div>
+            <div class="comment-author">Shamso</div>
           </div>
-          <div class="comment-content">
-            riu we niwe contenti creator
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-01</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">riu we niwe contenti creator</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-01 <span style="margin-left:auto;"><i class="far fa-heart"></i> 23</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 9 - Poshposh (duplicate) -->
-        <div class="comment-card">
+        <!-- Fan Comment 9 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">PP</div>
-            <span class="comment-author">Poshposh</span>
+            <div class="comment-author">Poshposh</div>
           </div>
-          <div class="comment-content">
-            siku moja naeza taka nkuone live😍😍😍
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-11</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">siku moja naeza taka nkuone live😍😍😍</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-11 <span style="margin-left:auto;"><i class="far fa-heart"></i> 42</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
         
-        <!-- Fan Comment 10 - user7307857152917 -->
-        <div class="comment-card">
+        <!-- Fan Comment 10 -->
+        <div class="fan-comment-card">
           <div class="comment-header">
             <div class="comment-avatar">U7</div>
-            <span class="comment-author">user7307857152917</span>
+            <div class="comment-author">user7307857152917</div>
           </div>
-          <div class="comment-content">
-            Good content
-          </div>
-          <div class="comment-footer">
-            <span class="comment-date"><i class="far fa-calendar-alt" style="color: var(--neon-green);"></i> 02-05</span>
-            <span class="comment-reply"><i class="fas fa-reply"></i> Reply</span>
-          </div>
+          <div class="comment-text">Good content</div>
+          <div class="comment-date"><i class="far fa-calendar-alt"></i> 02-05 <span style="margin-left:auto;"><i class="far fa-heart"></i> 15</span></div>
+          <div class="comment-reply"><i class="fas fa-reply"></i> Reply</div>
         </div>
       </div>
     </section>
@@ -984,76 +926,80 @@
       toggleChat(true); 
     });
     
-    // Enhanced AI response function
+    // Enhanced AI response function with professional personality
     function getBotReply(userMsg) {
       const msg = userMsg.trim().toLowerCase();
       
       if (!msg) return "Say something, fam! 😄";
       
-      // Greetings detection
+      // Greetings
       if (msg.match(/\b(hi|hello|hey|mambo|sasa|niaje|jambo|habari|sup|what's up|wassup)\b/i)) {
-        const greetings = [
-          "Hey there! How's it going? 🔥",
-          "Mambo vipi? 😎",
-          "Hello! Nice to chat with you!",
-          "Sasa! What's good?",
-          "Habari yako? 🎭",
-          "Hey fam! Ready to laugh? 😄"
-        ];
-        return greetings[Math.floor(Math.random() * greetings.length)];
+        return "Hey 👋 Welcome to my official website! I'm 014boy AI assistant. How can I help you today?";
       }
       
-      // Questions about 014Boy
-      if (msg.includes('who are you') || msg.includes('about you')) {
-        return "I'm 014Boy's AI assistant! I can tell you all about his comedy, content, and answer your questions. 014Boy is Embu's smartest digital comedian who combines tech with humor! 🎭💻";
+      // Questions about 014boy/Pius
+      if (msg.includes('who is 014boy') || msg.includes('about 014boy') || msg.includes('tell me about 014boy') || msg.includes('about pius')) {
+        return "014boy is Pius, a creative content creator from Embu, Kenya. He's known for comedy content and as an ICT creative boy who combines humor with technology to educate, entertain, and inspire his audience. 😎";
       }
       
-      if (msg.includes('what do you do') || msg.includes('what can you do')) {
-        return "I can chat with you about 014Boy's content, answer questions, share fun facts, or just have a friendly conversation! What would you like to know? 🤖";
-      }
-      
-      if (msg.includes('content') || msg.includes('videos') || msg.includes('skits')) {
-        return "014Boy creates hilarious skits blending Kenyan humor with tech creativity. You can find his videos on TikTok (@014.boyz) and YouTube (@014Boyz)! 🎬";
-      }
-      
-      if (msg.includes('tiktok') || msg.includes('followers')) {
-        return "014Boy has over 12.3K+ followers on TikTok with 57.3K+ likes! His content keeps getting better every day. Check out @014.boyz! 📱";
+      if (msg.includes('what does 014boy do') || msg.includes('what is his profession')) {
+        return "Pius is a content creator, Embu comedian, and ICT creative. He creates comedy content inspired by real life situations in Embu and everyday experiences! 🎭";
       }
       
       if (msg.includes('where') && (msg.includes('from') || msg.includes('based'))) {
-        return "014Boy is based in Embu, Kenya! Representing 014 with smart comedy and digital creativity! 📍🔥";
+        return "014boy is based in Embu, Kenya! Representing 014 with smart comedy and digital creativity! 📍🔥";
       }
       
-      if (msg.includes('funny') || msg.includes('joke') || msg.includes('comedy')) {
-        return "014Boy's comedy is smart and relatable! He turns everyday situations into gold. Want to hear a quick joke? Why did the computer go to the doctor? It had a virus! 😂";
+      if (msg.includes('email') || msg.includes('contact')) {
+        return "You can reach Pius directly via email: piusartist0@gmail.com 📧";
       }
       
-      if (msg.includes('how are you')) {
-        const feelings = [
-          "I'm doing great, thanks for asking! 😊",
-          "Feeling awesome and ready to chat! 🔥",
-          "All systems operational and happy to help! 🤖",
-          "I'm fantastic! How about you?"
-        ];
-        return feelings[Math.floor(Math.random() * feelings.length)];
+      // Questions about comedy
+      if (msg.includes('comedy') || msg.includes('jokes') || msg.includes('funny')) {
+        return "014boy creates comedy content inspired by real life situations in Embu and everyday experiences 😂 Want to watch his latest comedy? Visit 014boy on TikTok, Facebook or YouTube on the home page!";
       }
       
+      // Questions about videos/content
+      if (msg.includes('video') || msg.includes('watch') || msg.includes('content') || msg.includes('skits')) {
+        return "You can watch 014boy's latest comedy on TikTok, Facebook or YouTube - links are on the home page! His content will definitely make your day 😄";
+      }
+      
+      // Questions about ICT
+      if (msg.includes('ict') || msg.includes('tech') || msg.includes('technology') || msg.includes('computer')) {
+        return "Pius is also an ICT technician skilled in networking, troubleshooting, and technology solutions. He combines tech with comedy! 💻";
+      }
+      
+      // Questions about collaborations
+      if (msg.includes('collab') || msg.includes('work together') || msg.includes('partner')) {
+        return "For collaborations and partnerships, please contact Pius directly via email: piusartist0@gmail.com 🤝";
+      }
+      
+      // Questions about how the AI can help
+      if (msg.includes('what can you do') || msg.includes('help with')) {
+        return "I can help you with information about 014boy's biography, content projects, comedy content, ICT services, collaborations, and contact details. What would you like to know? 😊";
+      }
+      
+      // Thank you responses
       if (msg.includes('thank')) {
-        return "You're welcome! Always happy to help 😊👍";
+        return "You're most welcome! Always happy to help 😊👍";
       }
       
+      // Goodbye
       if (msg.includes('bye') || msg.includes('goodbye') || msg.includes('see ya')) {
-        return "Catch you later! Come back anytime to chat 🔥👋";
+        return "Catch you later! Come back anytime to chat or watch some comedy 🔥👋";
+      }
+      
+      // Unclear questions
+      if (msg.includes('?')) {
+        return "Could you please clarify your question? I'm here to help you 😊";
       }
       
       // Default response for other questions
       const defaultResponses = [
-        "That's an interesting question! Let me think... 🤔",
-        "Hmm, tell me more about that!",
-        "I'm here to chat about 014Boy's comedy and content. What else would you like to know?",
-        "Great question! Did you know 014Boy combines ICT skills with comedy? Pretty cool right? 💻🎭",
-        "I'm learning new things every day! What's on your mind?",
-        "Let's keep the conversation going! Ask me anything about 014Boy!"
+        "I'm here to help with information about 014boy! You can ask me about his comedy, ICT skills, or how to reach him.",
+        "Great question! Did you know 014boy combines ICT skills with comedy? Pretty cool right? 💻🎭",
+        "For more details about that, please contact directly via email: piusartist0@gmail.com",
+        "I'd be happy to help! What would you like to know about 014boy?"
       ];
       
       return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
@@ -1123,7 +1069,5 @@
       observer.observe(statsContainer);
     })();
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXXXXX');</script>
 </body>
 </html>
